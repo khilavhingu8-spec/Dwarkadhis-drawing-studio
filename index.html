@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,124 +8,119 @@
 
 <style>
 * {
- margin: 0;
- padding: 0;
- box-sizing: border-box;
- font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
 
 body {
- background: #f5f5f5;
- color: #222;
+  background: #f5f5f5;
+  color: #222;
 }
 
 header {
- background: #171717;
- color: white;
- padding: 25px 15px;
- text-align: center;
+  background: #111;
+  color: white;
+  padding: 22px 12px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
 }
 
 header p {
- margin-top: 8px;
- color: #ddd;
+  color: #ccc;
 }
 
 nav {
- background: #292929;
- padding: 12px;
- display: flex;
- justify-content: center;
- flex-wrap: wrap;
- gap: 10px;
+  background: #222;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
 }
 
 nav button {
- background: white;
- color: #222;
- border: none;
- padding: 10px 15px;
- border-radius: 5px;
- cursor: pointer;
+  background: white;
+  color: #111;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
 .container {
- max-width: 1100px;
- margin: auto;
- padding: 20px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
 }
 
 .section {
- display: none;
+  display: none;
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
 }
 
 .section.active {
- display: block;
+  display: block;
 }
 
 h2 {
- margin-bottom: 15px;
+  margin-bottom: 15px;
 }
 
 input, textarea, select {
- width: 100%;
- padding: 12px;
- margin: 8px 0;
- border: 1px solid #ccc;
- border-radius: 5px;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
 }
 
-.main-btn {
- background: #171717;
- color: white;
- border: none;
- padding: 12px 18px;
- border-radius: 5px;
- cursor: pointer;
- margin: 5px 0;
+.action {
+  background: #111;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px 0;
 }
 
-.product-grid {
- display: grid;
- grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
- gap: 20px;
+.paintings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
 }
 
-.product-card, .panel {
- background: white;
- padding: 15px;
- border-radius: 10px;
- box-shadow: 0 2px 8px #ddd;
- margin: 12px 0;
+.painting-card {
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 8px;
+  background: white;
 }
 
-.product-card img {
- width: 100%;
- height: 220px;
- object-fit: cover;
- border-radius: 7px;
-}
-
-.product-card h3 {
- margin: 10px 0;
-}
-
-.price {
- font-weight: bold;
- color: #167a35;
- margin: 8px 0;
+.painting-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 5px;
 }
 
 footer {
- background: #171717;
- color: white;
- text-align: center;
- padding: 20px;
- margin-top: 30px;
-}
-
-.hidden {
- display: none !important;
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 18px;
+  margin-top: 30px;
 }
 </style>
 </head>
@@ -133,852 +128,321 @@ footer {
 <body>
 
 <header>
- <h1>Dwarkadhish Drawing Studio</h1>
- <p>Beautiful Handmade Paintings</p>
+  <h1>Dwarkadhish Drawing Studio</h1>
+  <p>Beautiful Handmade Paintings</p>
 </header>
 
 <nav>
- <button onclick="showSection('home')">Home</button>
- <button onclick="showSection('customerLogin')">Customer Login</button>
- <button onclick="showSection('employeeLogin')">Employee Login</button>
- <button onclick="showSection('ownerLogin')">Owner Login</button>
- <button onclick="showSection('cart')">My Cart</button>
- <button id="ordersButton" class="hidden" onclick="showSection('myOrders')">My Orders</button>
- <button id="employeeOrdersButton" class="hidden" onclick="showSection('employeeOrders')">Orders</button>
- <button id="adminButton" class="hidden" onclick="showSection('admin')">Owner Panel</button>
- <button id="logoutBtn" class="hidden" onclick="logoutUser()">Logout</button>
+  <button onclick="showSection('home')">Home</button>
+  <button onclick="showSection('customerLogin')">Customer Login</button>
+  <button onclick="showSection('employeeLogin')">Employee Login</button>
+  <button onclick="showSection('ownerLogin')">Owner Login</button>
+  <button onclick="showSection('cart')">My Cart</button>
 </nav>
 
 <div class="container">
 
 <section id="home" class="section active">
- <h2>Our Paintings</h2>
- <input id="searchBox" placeholder="Search paintings..." oninput="searchProducts()">
- <div id="productList" class="product-grid">Loading paintings...</div>
+  <h2>Our Paintings</h2>
+  <div id="products" class="paintings"></div>
 </section>
 
 <section id="customerLogin" class="section">
- <div class="panel">
   <h2>Customer Login</h2>
-  <input type="email" id="loginEmail" placeholder="Email">
-  <input type="password" id="loginPassword" placeholder="Password">
-  <button class="main-btn" onclick="customerLogin()">Login</button>
-
-  <hr style="margin:15px 0">
-
-  <h2>Create New Account</h2>
-  <input id="registerName" placeholder="Your Name">
-  <input type="email" id="registerEmail" placeholder="Email">
-  <input type="password" id="registerPassword" placeholder="Password">
-  <button class="main-btn" onclick="registerUser()">Create Account</button>
- </div>
+  <input id="customerEmail" type="email" placeholder="Email">
+  <input id="customerPassword" type="password" placeholder="Password">
+  <button class="action" onclick="customerLogin()">Login</button>
+  <button class="action" onclick="customerRegister()">Create Account</button>
 </section>
 
 <section id="employeeLogin" class="section">
- <div class="panel">
   <h2>Employee Login</h2>
-  <input type="email" id="employeeEmail" placeholder="Employee Email">
-  <input type="password" id="employeePassword" placeholder="Password">
-  <button class="main-btn" onclick="employeeLogin()">Employee Login</button>
- </div>
+  <input id="employeeEmail" type="email" placeholder="Email">
+  <input id="employeePassword" type="password" placeholder="Password">
+  <button class="action" onclick="employeeLogin()">Login</button>
 </section>
 
 <section id="ownerLogin" class="section">
- <div class="panel">
   <h2>Owner Login</h2>
-  <input type="email" id="ownerEmail" placeholder="Owner Email">
-  <input type="password" id="ownerPassword" placeholder="Owner Password">
-  <button class="main-btn" onclick="ownerLogin()">Owner Login</button>
- </div>
+  <input id="ownerEmail" type="email" placeholder="Email">
+  <input id="ownerPassword" type="password" placeholder="Password">
+  <button class="action" onclick="ownerLogin()">Login</button>
 </section>
 
 <section id="cart" class="section">
- <h2>My Cart</h2>
- <div id="cartItems"></div>
- <h3 id="cartTotal">Total: ₹0</h3>
- <button class="main-btn" onclick="placeOrder()">Place Order</button>
+  <h2>My Cart</h2>
+  <div id="cartItems"></div>
+  <button class="action" onclick="placeOrder()">Place Order</button>
 </section>
 
 <section id="myOrders" class="section">
- <h2>My Orders</h2>
- <div id="customerOrders">Login to see your orders.</div>
+  <h2>My Orders</h2>
+  <div id="customerOrders"></div>
 </section>
 
-<section id="employeeOrders" class="section">
- <h2>Customer Orders</h2>
- <p>Employee ફક્ત Orders જોઈ શકશે.</p>
- <div id="employeeOrderList"></div>
+<section id="ownerPanel" class="section">
+  <h2>Owner Panel</h2>
+
+  <button class="action" onclick="showSection('addPainting')">Add Painting</button>
+  <button class="action" onclick="showSection('managePaintings')">Manage Paintings</button>
+  <button class="action" onclick="unlockAndLoadOrders()">View Customer Orders</button>
+  <button class="action" onclick="logout()">Logout</button>
 </section>
 
-<section id="admin" class="section">
- <h2>Owner Admin Panel</h2>
+<section id="addPainting" class="section">
+  <h2>Add Painting</h2>
+  <div id="addPaintingForm"></div>
+</section>
 
- <div class="panel">
-  <h3>Add New Painting</h3>
-  <input id="paintingName" placeholder="Painting Name">
-  <input type="number" id="paintingPrice" placeholder="Price">
-  <input id="paintingImage" placeholder="Image URL">
-  <textarea id="paintingDescription" placeholder="Painting Description"></textarea>
-  <button class="main-btn" onclick="addPainting()">Add Painting</button>
- </div>
+<section id="managePaintings" class="section">
+  <h2>Manage Paintings</h2>
+  <div id="managePaintingList"></div>
+</section>
 
- <div class="panel">
-  <h3>Manage Paintings</h3>
-  <div id="manageProducts"></div>
- </div>
-
- <div class="panel">
-  <h3>All Customer Orders</h3>
+<section id="ownerOrders" class="section">
+  <h2>All Customer Orders</h2>
   <div id="allOrders"></div>
- </div>
+</section>
 
- <div class="panel">
-  <h3>Add Employee</h3>
-  <input id="employeeUID" placeholder="Employee Firebase UID">
-  <button class="main-btn" onclick="addEmployee()">Add Employee</button>
-  <div id="employeeList"></div>
- </div>
+<section id="employeePanel" class="section">
+  <h2>Employee Panel</h2>
+  <button class="action" onclick="loadEmployeeOrders()">View Orders</button>
+  <button class="action" onclick="logout()">Logout</button>
+  <div id="employeeOrders"></div>
 </section>
 
 </div>
 
 <footer>
- <p>© 2026 Dwarkadhish Drawing Studio</p>
- <p>A Brand of Cinematic Editz</p>
-</footer>
+  <p>© Dwarkadhish Drawing Studio</p>
+
+</html>
 
 <script type="module">
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged,
- updateProfile
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- addDoc,
- getDocs,
- getDoc,
- doc,
- setDoc,
- updateDoc,
- deleteDoc,
- query,
- where,
- serverTimestamp
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  doc,
+  getDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  orderBy,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyCHrJcYeBSOxfs4S2XLKpaSv9KOqzhmREg",
- authDomain: "dwarkadhis-drawing-studio.firebaseapp.com",
- projectId: "dwarkadhis-drawing-studio",
- storageBucket: "dwarkadhis-drawing-studio.firebasestorage.app",
- messagingSenderId: "842220217890",
- appId: "1:842220217890:web:064636f144499168a10c7b"
+  apiKey: "AIzaSyCHrJcYeBSOxfs4S2XLKpaSv9KOqzhmREg",
+  authDomain: "dwarkadhis-drawing-studio.firebaseapp.com",
+  projectId: "dwarkadhis-drawing-studio",
+  storageBucket: "dwarkadhis-drawing-studio.firebasestorage.app",
+  messagingSenderId: "842220217890",
+  appId: "1:842220217890:web:064636f144499168a10c7b"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const OWNER_UID = "5mlEFAckm0QgZckW3jbxFQm2";
-const WHATSAPP_NUMBER = "919909481224";
-
 let currentUser = null;
-let currentRole = "guest";
-let products = [];
+let currentRole = "";
+let ownerMode = false;
 let cart = [];
 
-function msg(text) {
- alert(text);
+const PIN = "1234";
+
+window.showSection = function(id) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  const selected = document.getElementById(id);
+  if (selected) selected.classList.add("active");
+};
+
+function askPIN() {
+  const entered = prompt("Enter your PIN:");
+
+  if (entered === null) return false;
+
+  if (entered !== PIN) {
+    alert("Wrong PIN!");
+    return false;
+  }
+
+  return true;
 }
 
-function esc(value) {
- return String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;"
- })[c]);
+function requireOwner() {
+  if (!currentUser || currentRole !== "owner") {
+    alert("Please login as Owner first.");
+    return false;
+  }
+
+  return true;
 }
 
-function showSection(id) {
- const allowed = {
-  customerLogin: ["guest", "customer"],
-  employeeLogin: ["guest"],
-  ownerLogin: ["guest"],
-  cart: ["guest", "customer"],
-  myOrders: ["customer"],
-  employeeOrders: ["employee"],
-  admin: ["owner"],
-  home: ["guest", "customer", "employee", "owner"]
- };
+function requireEmployee() {
+  if (!currentUser || currentRole !== "employee") {
+    alert("Employee login required.");
+    return false;
+  }
 
- if (allowed[id] && !allowed[id].includes(currentRole)) {
-  msg("યોગ્ય Login કરો.");
-  return;
- }
-
- const section = document.getElementById(id);
- if (!section) return;
-
- document.querySelectorAll(".section").forEach(s => {
-  s.classList.remove("active");
- });
-
- section.classList.add("active");
-
- if (id === "cart") renderCart();
- if (id === "myOrders") loadCustomerOrders();
- if (id === "employeeOrders") loadEmployeeOrders();
-
- if (id === "admin") {
-  loadManageProducts();
-  loadAllOrders();
-  loadEmployees();
- }
+  return true;
 }
 
-async function registerUser() {
- const name = document.getElementById("registerName").value.trim();
- const email = document.getElementById("registerEmail").value.trim();
- const password = document.getElementById("registerPassword").value;
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
 
- if (!name || !email || !password) {
-  return msg("બધી માહિતી ભરો.");
- }
+  if (!user) {
+    currentRole = "";
+    ownerMode = false;
+    return;
+  }
 
- try {
-  const result = await createUserWithEmailAndPassword(auth, email, password);
-  await updateProfile(result.user, { displayName: name });
-  msg("Customer Account બની ગયું!");
- } catch (e) {
-  msg(e.message);
- }
-}
+  if (ownerMode) {
+    currentRole = "owner";
+    showSection("ownerPanel");
+    return;
+  }
 
-async function checkLoginRole(user, expected) {
- let role = "customer";
+  try {
+    const employeeRef = doc(db, "employees", user.uid);
+    const employeeSnap = await getDoc(employeeRef);
 
- if (user.uid === OWNER_UID) {
-  role = "owner";
- } else {
-  const employee = await getDoc(doc(db, "employees", user.uid));
-  if (employee.exists()) role = "employee";
- }
+    if (employeeSnap.exists()) {
+      currentRole = "employee";
+      showSection("employeePanel");
+    } else {
+      currentRole = "customer";
+    }
+  } catch (error) {
+    console.error(error);
+    currentRole = "customer";
+  }
+});
 
- if (role !== expected) {
-  await signOut(auth);
-  throw new Error("આ Login આ વિભાગ માટે માન્ય નથી.");
- }
-}
+window.customerRegister = async function() {
+  const email = document.getElementById("customerEmail").value.trim();
+  const password = document.getElementById("customerPassword").value;
 
-async function customerLogin() {
- const email = document.getElementById("loginEmail").value.trim();
- const password = document.getElementById("loginPassword").value;
+  if (!email || !password) {
+    alert("Enter email and password.");
+    return;
+  }
 
- if (!email || !password) return msg("Email અને Password નાખો.");
+  try {
+    ownerMode = false;
+    await createUserWithEmailAndPassword(auth, email, password);
+    currentRole = "customer";
+    alert("Account created successfully!");
+    showSection("home");
+  } catch (error) {
+    alert(error.message);
+  }
+};
 
- try {
-  const result = await signInWithEmailAndPassword(auth, email, password);
-  await checkLoginRole(result.user, "customer");
-  msg("Customer Login સફળ!");
- } catch (e) {
-  msg(e.message);
- }
-}
+window.customerLogin = async function() {
+  const email = document.getElementById("customerEmail").value.trim();
+  const password = document.getElementById("customerPassword").value;
 
-async function employeeLogin() {
- const email = document.getElementById("employeeEmail").value.trim();
- const password = document.getElementById("employeePassword").value;
+  if (!email || !password) {
+    alert("Enter email and password.");
+    return;
+  }
 
- if (!email || !password) return msg("Email અને Password નાખો.");
+  try {
+    ownerMode = false;
+    await signInWithEmailAndPassword(auth, email, password);
 
- try {
-  const result = await signInWithEmailAndPassword(auth, email, password);
-  await checkLoginRole(result.user, "employee");
-  msg("Employee Login સફળ!");
- } catch (e) {
-  msg(e.message);
- }
-}
+    const employeeSnap = await getDoc(doc(db, "employees", auth.currentUser.uid));
 
-async function ownerLogin() {
+    if (employeeSnap.exists()) {
+      await signOut(auth);
+      alert("Please use Employee Login.");
+      return;
+    }
+
+    currentRole = "customer";
+    showSection("home");
+    alert("Customer login successful!");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+window.employeeLogin = async function() {
+  const email = document.getElementById("employeeEmail").value.trim();
+  const password = document.getElementById("employeePassword").value;
+
+  if (!email || !password) {
+    alert("Enter email and password.");
+    return;
+  }
+
+  try {
+    ownerMode = false;
+    await signInWithEmailAndPassword(auth, email, password);
+
+    const employeeSnap = await getDoc(doc(db, "employees", auth.currentUser.uid));
+
+    if (!employeeSnap.exists()) {
+      await signOut(auth);
+      alert("Employee account not found.");
+      return;
+    }
+
+    currentRole = "employee";
+    showSection("employeePanel");
+    alert("Employee login successful!");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+window.ownerLogin = async function() {
   const email = document.getElementById("ownerEmail").value.trim();
   const password = document.getElementById("ownerPassword").value;
 
   if (!email || !password) {
-    return msg("Email અને Password નાખો.");
+    alert("Enter email and password.");
+    return;
   }
 
   try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
+    ownerMode = true;
+    await signInWithEmailAndPassword(auth, email, password);
 
-    alert(
-      "Firebase UID: " + result.user.uid +
-      "\nCode Owner UID: " + OWNER_UID
-    );
-
-    await checkLoginRole(result.user, "owner");
-    msg("Owner Login સફળ!");
-
-  } catch (e) {
-    msg("Login Error: " + e.message);
+    currentRole = "owner";
+    showSection("ownerPanel");
+    alert("Owner login successful!");
+  } catch (error) {
+    ownerMode = false;
+    alert(error.message);
   }
-}
-
-async function logoutUser() {
- await signOut(auth);
- cart = [];
- renderCart();
- msg("Logout સફળ!");
- showSection("home");
-}
-
-async function loadProducts() {
- const area = document.getElementById("productList");
-
- try {
-  const snap = await getDocs(collection(db, "products"));
-
-  products = snap.docs.map(d => ({
-   id: d.id,
-   ...d.data()
-  }));
-
-  renderProducts(products);
- } catch (e) {
-  area.innerHTML = "Paintings load થઈ શક્યાં નથી: " + esc(e.message);
- }
-}
-
-function renderProducts(items) {
- const area = document.getElementById("productList");
-
- if (!items.length) {
-  area.innerHTML = "હજુ કોઈ Painting નથી.";
-  return;
- }
-
- area.innerHTML = items.map(p => `
-  <div class="product-card">
-   <img src="${esc(p.image || "")}" alt="${esc(p.name)}">
-   <h3>${esc(p.name)}</h3>
-   <p>${esc(p.description || "")}</p>
-   <p class="price">₹${Number(p.price || 0)}</p>
-   <button class="main-btn" onclick="addToCart('${esc(p.id)}')">
-    Add to Cart
-   </button>
-  </div>
- `).join("");
-}
-
-function searchProducts() {
- const value = document.getElementById("searchBox").value.toLowerCase();
-
- const filtered = products.filter(p =>
-  String(p.name || "").toLowerCase().includes(value)
- );
-
- renderProducts(filtered);
-}
-
-function addToCart(id) {
- const p = products.find(x => x.id === id);
- if (!p) return;
-
- const old = cart.find(x => x.id === id);
-
- if (old) {
-  old.quantity++;
- } else {
-  cart.push({
-   id: p.id,
-   name: p.name,
-   price: Number(p.price || 0),
-   quantity: 1
-  });
- }
-
- msg("Painting Cart માં ઉમેરાઈ ગઈ!");
-}
-
-function removeFromCart(id) {
- cart = cart.filter(x => x.id !== id);
- renderCart();
-}
-
-function renderCart() {
- const area = document.getElementById("cartItems");
-
- if (!cart.length) {
-  area.innerHTML = "તમારો Cart ખાલી છે.";
-  document.getElementById("cartTotal").innerText = "Total: ₹0";
-  return;
- }
-
- area.innerHTML = cart.map(x => `
-  <div class="panel">
-   <h3>${esc(x.name)}</h3>
-   <p>Price: ₹${x.price}</p>
-   <p>Quantity: ${x.quantity}</p>
-   <button class="main-btn" onclick="removeFromCart('${esc(x.id)}')">
-    Remove
-   </button>
-  </div>
- `).join("");
-
- const total = cart.reduce((s, x) => s + x.price * x.quantity, 0);
- document.getElementById("cartTotal").innerText = "Total: ₹" + total;
-}
-
-async function placeOrder() {
- if (currentRole !== "customer" || !currentUser) {
-  msg("Order કરવા માટે Customer Login કરો.");
-  showSection("customerLogin");
-  return;
- }
-
- if (!cart.length) return msg("તમારો Cart ખાલી છે.");
-
- const total = cart.reduce((s, x) => s + x.price * x.quantity, 0);
-
- const items = cart.map(x => ({
-  productId: x.id,
-  name: x.name,
-  price: x.price,
-  quantity: x.quantity
- }));
-
- try {
-  await addDoc(collection(db, "orders"), {
-   userId: currentUser.uid,
-   email: currentUser.email,
-   items,
-   total,
-   status: "Pending",
-   createdAt: serverTimestamp()
-  });
-
-  const whatsappText = encodeURIComponent(
-   "New Painting Order\n" +
-   items.map(x =>
-    `${x.name} x ${x.quantity} = ₹${x.price * x.quantity}`
-   ).join("\n") +
-   `\nTotal: ₹${total}`
-  );
-
-  cart = [];
-  renderCart();
-
-  msg("Order સફળતાપૂર્વક મૂકાઈ ગયો!");
-
-  window.open(
-   `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappText}`,
-   "_blank"
-  );
-
- } catch (e) {
-  msg("Order થઈ શક્યો નથી: " + e.message);
- }
-}
-
-async function loadCustomerOrders() {
- const area = document.getElementById("customerOrders");
-
- if (currentRole !== "customer" || !currentUser) {
-  area.innerHTML = "Customer Login કરો.";
-  return;
- }
-
- area.innerHTML = "Loading...";
-
- try {
-  const q = query(
-   collection(db, "orders"),
-   where("userId", "==", currentUser.uid)
-  );
-
-  const snap = await getDocs(q);
-
-  if (snap.empty) {
-   area.innerHTML = "તમારો કોઈ Order નથી.";
-   return;
-  }
-
-  area.innerHTML = snap.docs.map(d => {
-   const o = d.data();
-
-   return `
-    <div class="panel">
-     <h3>Order ID: ${esc(d.id)}</h3>
-     <p>Total: ₹${Number(o.total || 0)}</p>
-     <p>Status: ${esc(o.status || "Pending")}</p>
-    </div>
-   `;
-  }).join("");
-
- } catch (e) {
-  area.innerHTML = "Orders load થઈ શક્યા નથી: " + esc(e.message);
- }
-}
-
-function orderHTML(d, owner) {
- const o = d.data();
-
- const items = (o.items || []).map(p =>
-  `<p>${esc(p.name)} x ${Number(p.quantity || 1)}</p>`
- ).join("");
-
- return `
-  <div class="panel">
-   <h3>Order: ${esc(d.id)}</h3>
-   <p>Customer: ${esc(o.email || "")}</p>
-   ${items}
-   <p>Total: ₹${Number(o.total || 0)}</p>
-   <p>Status: ${esc(o.status || "Pending")}</p>
-
-   ${owner ? `
-    <select id="status-${esc(d.id)}">
-     <option ${o.status === "Pending" ? "selected" : ""}>Pending</option>
-     <option ${o.status === "Accepted" ? "selected" : ""}>Accepted</option>
-     <option ${o.status === "Completed" ? "selected" : ""}>Completed</option>
-     <option ${o.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
-    </select>
-
-    <button class="main-btn" onclick="updateOrderStatus('${esc(d.id)}')">
-     Update Status
-    </button>
-   ` : ""}
-  </div>
- `;
-}
-
-async function loadEmployeeOrders() {
- if (currentRole !== "employee") return;
-
- const area = document.getElementById("employeeOrderList");
- area.innerHTML = "Loading Orders...";
-
- try {
-  const snap = await getDocs(collection(db, "orders"));
-
-  area.innerHTML = snap.empty
-   ? "હજુ કોઈ Order નથી."
-   : snap.docs.map(d => orderHTML(d, false)).join("");
-
- } catch (e) {
-  area.innerHTML = "Orders load થઈ શક્યા નથી: " + esc(e.message);
- }
-}
-
-async function loadAllOrders() {
- if (currentRole !== "owner") return;
-
- const area = document.getElementById("allOrders");
- area.innerHTML = "Loading...";
-
- try {
-  const snap = await getDocs(collection(db, "orders"));
-
-  area.innerHTML = snap.empty
-   ? "હજુ કોઈ Order નથી."
-   : snap.docs.map(d => orderHTML(d, true)).join("");
-
- } catch (e) {
-  area.innerHTML = "Orders load થઈ શક્યા નથી: " + esc(e.message);
- }
-}
-
-async function updateOrderStatus(id) {
- if (currentRole !== "owner") return;
-
- const status = document.getElementById("status-" + id).value;
-
- try {
-  await updateDoc(doc(db, "orders", id), { status });
-  msg("Order Status Update થઈ ગયો!");
-  await loadAllOrders();
- } catch (e) {
-  msg(e.message);
- }
-}
-
-async function addPainting() {
- if (currentRole !== "owner") return;
-
- const name = document.getElementById("paintingName").value.trim();
- const price = Number(document.getElementById("paintingPrice").value);
- const image = document.getElementById("paintingImage").value.trim();
- const description = document.getElementById("paintingDescription").value.trim();
-
- if (!name || price <= 0 || !image) {
-  return msg("નામ, કિંમત અને Image URL નાખો.");
- }
-
- try {
-  await addDoc(collection(db, "products"), {
-   name,
-   price,
-   image,
-   description,
-   createdAt: serverTimestamp()
-  });
-
-  msg("Painting ઉમેરાઈ ગઈ!");
-
-  document.getElementById("paintingName").value = "";
-  document.getElementById("paintingPrice").value = "";
-  document.getElementById("paintingImage").value = "";
-  document.getElementById("paintingDescription").value = "";
-
-  await loadProducts();
-  await loadManageProducts();
-
- } catch (e) {
-  msg(e.message);
- }
-}
-
-async function loadManageProducts() {
- if (currentRole !== "owner") return;
-
- const area = document.getElementById("manageProducts");
-
- try {
-  const snap = await getDocs(collection(db, "products"));
-
-  if (snap.empty) {
-   area.innerHTML = "હજુ Painting નથી.";
-   return;
-  }
-
-  area.innerHTML = snap.docs.map(d => {
-   const p = d.data();
-
-   return `
-    <div class="panel">
-     <h3>${esc(p.name)}</h3>
-     <p>₹${Number(p.price || 0)}</p>
-     <button class="main-btn" onclick="editPainting('${esc(d.id)}')">Edit</button>
-     <button class="main-btn" onclick="deletePainting('${esc(d.id)}')">Delete</button>
-    </div>
-   `;
-  }).join("");
-
- } catch (e) {
-  area.innerHTML = "Paintings load થઈ શક્યાં નથી.";
- }
-}
-
-async function editPainting(id) {
- if (currentRole !== "owner") return;
-
- const ref = doc(db, "products", id);
- const snap = await getDoc(ref);
-
- if (!snap.exists()) return msg("Painting મળી નથી.");
-
- const p = snap.data();
-
- const name = prompt("Painting Name:", p.name || "");
- if (name === null) return;
-
- const price = prompt("Price:", p.price || 0);
- if (price === null) return;
-
- const image = prompt("Image URL:", p.image || "");
- if (image === null) return;
-
- const description = prompt("Description:", p.description || "");
- if (description === null) return;
-
- if (!name.trim() || Number(price) <= 0 || !image.trim()) {
-  return msg("માહિતી યોગ્ય રીતે ભરો.");
- }
-
- try {
-  await updateDoc(ref, {
-   name: name.trim(),
-   price: Number(price),
-   image: image.trim(),
-   description: description.trim()
-  });
-
-  msg("Painting Update થઈ ગઈ!");
-  await loadProducts();
-  await loadManageProducts();
-
- } catch (e) {
-  msg(e.message);
- }
-}
-
-async function deletePainting(id) {
- if (currentRole !== "owner") return;
- if (!confirm("આ Painting Delete કરવી છે?")) return;
-
- try {
-  await deleteDoc(doc(db, "products", id));
-  msg("Painting Delete થઈ ગઈ!");
-  await loadProducts();
-  await loadManageProducts();
- } catch (e) {
-  msg(e.message);
- }
-}
-
-async function addEmployee() {
- if (currentRole !== "owner") return;
-
- const uid = document.getElementById("employeeUID").value.trim();
-
- if (!uid) return msg("Employee UID નાખો.");
-
- try {
-  await setDoc(doc(db, "employees", uid), {
-   uid: uid,
-   role: "employee"
-  });
-
-  msg("Employee ઉમેરાઈ ગયો!");
-  document.getElementById("employeeUID").value = "";
-  await loadEmployees();
-
- } catch (e) {
-  msg(e.message);
- }
-}
-
-async function loadEmployees() {
- if (currentRole !== "owner") return;
-
- const area = document.getElementById("employeeList");
-
- try {
-  const snap = await getDocs(collection(db, "employees"));
-
-  area.innerHTML = snap.empty
-   ? "હજુ Employee નથી."
-   : snap.docs.map(d => `
-      <div class="panel">
-       <p>Employee UID: ${esc(d.id)}</p>
-       <button class="main-btn" onclick="removeEmployee('${esc(d.id)}')">
-        Remove Employee
-       </button>
-      </div>
-     `).join("");
-
- } catch (e) {
-  area.innerHTML = "Employee list load થઈ નથી.";
- }
-}
-
-async function removeEmployee(uid) {
- if (currentRole !== "owner") return;
- if (!confirm("આ Employee ને દૂર કરવો છે?")) return;
-
- try {
-  await deleteDoc(doc(db, "employees", uid));
-  msg("Employee દૂર થઈ ગયો!");
-  await loadEmployees();
- } catch (e) {
-  msg(e.message);
- }
-}
-
-onAuthStateChanged(auth, async (user) => {
- currentUser = user;
-
- const ordersButton = document.getElementById("ordersButton");
- const employeeOrdersButton = document.getElementById("employeeOrdersButton");
- const adminButton = document.getElementById("adminButton");
- const logoutBtn = document.getElementById("logoutBtn");
-
- ordersButton.classList.add("hidden");
- employeeOrdersButton.classList.add("hidden");
- adminButton.classList.add("hidden");
- logoutBtn.classList.add("hidden");
-
- if (!user) {
-  currentRole = "guest";
+};
+
+window.logout = async function() {
+  ownerMode = false;
+  currentRole = "";
+  await signOut(auth);
   showSection("home");
-  await loadProducts();
-  return;
- }
-
- logoutBtn.classList.remove("hidden");
-
- try {
-  if (user.uid === OWNER_UID) {
-   currentRole = "owner";
-   adminButton.classList.remove("hidden");
-   showSection("admin");
-
-   await loadProducts();
-   await loadAllOrders();
-   await loadManageProducts();
-   await loadEmployees();
-
-  } else {
-   const employeeDoc = await getDoc(
-    doc(db, "employees", user.uid)
-   );
-
-   if (employeeDoc.exists()) {
-    currentRole = "employee";
-    employeeOrdersButton.classList.remove("hidden");
-    showSection("employeeOrders");
-
-    await loadProducts();
-    await loadEmployeeOrders();
-
-   } else {
-    currentRole = "customer";
-    ordersButton.classList.remove("hidden");
-    showSection("home");
-
-    await loadProducts();
-   }
-  }
-
- } catch (e) {
-  msg("Login તપાસવામાં સમસ્યા: " + e.message);
- }
-});
-
-Object.assign(window, {
- showSection,
- registerUser,
- customerLogin,
- employeeLogin,
- ownerLogin,
- logoutUser,
- searchProducts,
- addToCart,
- removeFromCart,
- placeOrder,
- loadCustomerOrders,
- loadEmployeeOrders,
- loadAllOrders,
- updateOrderStatus,
- addPainting,
- loadManageProducts,
- editPainting,
- deletePainting,
- addEmployee,
- loadEmployees,
- removeEmployee
-});
+  alert("Logged out successfully.");
+};
 
 </script>
-</body>
+ </body>
 </html>
