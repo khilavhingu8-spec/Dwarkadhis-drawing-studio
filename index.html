@@ -412,18 +412,27 @@ async function employeeLogin() {
 }
 
 async function ownerLogin() {
- const email = document.getElementById("ownerEmail").value.trim();
- const password = document.getElementById("ownerPassword").value;
+  const email = document.getElementById("ownerEmail").value.trim();
+  const password = document.getElementById("ownerPassword").value;
 
- if (!email || !password) return msg("Email અને Password નાખો.");
+  if (!email || !password) {
+    return msg("Email અને Password નાખો.");
+  }
 
- try {
-  const result = await signInWithEmailAndPassword(auth, email, password);
-  await checkLoginRole(result.user, "owner");
-  msg("Owner Login સફળ!");
- } catch (e) {
-  msg(e.message);
- }
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+
+    alert(
+      "Firebase UID: " + result.user.uid +
+      "\nCode Owner UID: " + OWNER_UID
+    );
+
+    await checkLoginRole(result.user, "owner");
+    msg("Owner Login સફળ!");
+
+  } catch (e) {
+    msg("Login Error: " + e.message);
+  }
 }
 
 async function logoutUser() {
