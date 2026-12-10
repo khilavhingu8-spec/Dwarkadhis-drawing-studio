@@ -8,111 +8,40 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:#f5f5f5;
-  color:#222;
-}
-header{
-  background:#171717;
-  color:white;
-  padding:18px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
+body{font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
+header{background:#171717;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 header h2{font-size:22px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
-button{
-  border:0;
-  border-radius:7px;
-  padding:11px 15px;
-  cursor:pointer;
-  font-weight:bold;
-}
-nav button,.dark{background:#222;color:white;border:1px solid #666}
+button{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font-weight:bold}
+nav button{background:#222;color:white;border:1px solid #666}
 button:hover{opacity:.85}
-.hero{
-  background:#222;
-  color:white;
-  text-align:center;
-  padding:65px 15px;
-}
+.hero{background:#222;color:white;text-align:center;padding:65px 15px}
 .hero h1{font-size:34px;margin-bottom:12px}
 .hero p{color:#ddd;line-height:1.6}
 .container{max-width:1100px;margin:25px auto;padding:15px}
 .page-section{display:none}
 .page-section.active{display:block}
 h2.section-title{margin-bottom:20px}
-input,textarea,select{
-  width:100%;
-  padding:12px;
-  margin:8px 0 14px;
-  border:1px solid #ccc;
-  border-radius:6px;
-  font-size:15px;
-}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccc;border-radius:6px;font-size:15px}
 label{font-weight:bold}
-.form-box{
-  background:white;
-  max-width:500px;
-  margin:20px auto;
-  padding:22px;
-  border-radius:10px;
-  box-shadow:0 2px 12px #ddd;
-}
+.form-box{background:white;max-width:500px;margin:20px auto;padding:22px;border-radius:10px;box-shadow:0 2px 12px #ddd}
 .action{background:#171717;color:white;margin:4px}
 .secondary{background:#ddd;color:#222;margin:4px}
 .danger{background:#b3261e;color:white;margin:4px}
 .success{background:#16834a;color:white;margin:4px}
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-}
-.product-card{
-  background:white;
-  border-radius:10px;
-  overflow:hidden;
-  box-shadow:0 2px 10px #ddd;
-  padding-bottom:15px;
-}
-.product-card img{
-  width:100%;
-  height:210px;
-  object-fit:cover;
-  background:#eee;
-}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.product-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px #ddd;padding-bottom:15px}
+.product-card img{width:100%;height:210px;object-fit:cover;background:#eee}
 .product-card h3,.product-card p{padding:7px 12px}
 .product-card button{margin-left:12px}
-.list-card{
-  background:white;
-  padding:15px;
-  border-radius:8px;
-  margin:12px 0;
-  box-shadow:0 2px 8px #ddd;
-}
-.list-card img{
-  width:85px;height:85px;object-fit:cover;
-  border-radius:6px;vertical-align:middle;margin-right:10px
-}
+.list-card{background:white;padding:15px;border-radius:8px;margin:12px 0;box-shadow:0 2px 8px #ddd}
+.list-card img{width:85px;height:85px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:10px}
 .empty{text-align:center;padding:30px;color:#777}
-footer{
-  background:#171717;
-  color:white;
-  text-align:center;
-  padding:25px;
-  margin-top:50px;
-}
+footer{background:#171717;color:white;text-align:center;padding:25px;margin-top:50px}
 .small{font-size:13px;color:#777}
 hr{margin:15px 0;border:0;border-top:1px solid #ddd}
-@media(max-width:600px){
-  header{justify-content:center;text-align:center}
-  nav{justify-content:center}
-  .hero h1{font-size:26px}
-}
+.status{padding:10px;background:#eee;border-radius:6px;margin:10px 0;overflow-wrap:anywhere}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero h1{font-size:26px}}
 </style>
 </head>
 
@@ -139,16 +68,12 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
 
 <div class="container">
 
-<!-- HOME -->
 <section id="home" class="page-section active">
   <h2 class="section-title">Our Paintings</h2>
   <input id="searchBox" placeholder="Search paintings..." oninput="displayProducts()">
-  <div id="products" class="products">
-    <p class="empty">Loading paintings...</p>
-  </div>
+  <div id="products" class="products"><p class="empty">Loading paintings...</p></div>
 </section>
 
-<!-- CUSTOMER LOGIN -->
 <section id="customerLogin" class="page-section">
   <div class="form-box">
     <h2>Customer Login</h2>
@@ -169,7 +94,6 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
   </div>
 </section>
 
-<!-- EMPLOYEE LOGIN -->
 <section id="employeeLogin" class="page-section">
   <div class="form-box">
     <h2>Employee Login</h2>
@@ -178,11 +102,10 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
     <label>Password</label>
     <input id="employeePassword" type="password" placeholder="Password">
     <button class="action" onclick="employeeLogin()">Login</button>
-    <p class="small">Employee accounts must be created in Firebase Authentication and registered in the employees collection.</p>
+    <p class="small">Employee accounts must already exist in Firebase Authentication and be registered by the owner.</p>
   </div>
 </section>
 
-<!-- OWNER LOGIN -->
 <section id="ownerLogin" class="page-section">
   <div class="form-box">
     <h2>Owner Login</h2>
@@ -194,7 +117,6 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
   </div>
 </section>
 
-<!-- CART -->
 <section id="cart" class="page-section">
   <h2 class="section-title">Shopping Cart</h2>
   <div id="cartItems"></div>
@@ -210,14 +132,12 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
   <button class="success" onclick="placeOrder()">Place Order</button>
 </section>
 
-<!-- CUSTOMER ORDERS -->
 <section id="myOrders" class="page-section">
   <h2 class="section-title">My Orders</h2>
   <button class="action" onclick="loadMyOrders()">Refresh Orders</button>
   <div id="customerOrders"></div>
 </section>
 
-<!-- OWNER PANEL -->
 <section id="ownerPanel" class="page-section">
   <h2 class="section-title">Owner Dashboard</h2>
   <div class="list-card">
@@ -225,11 +145,11 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
     <button class="action" onclick="unlockAndAddPainting()">Add Painting</button>
     <button class="action" onclick="loadManagePaintings()">Manage Paintings</button>
     <button class="action" onclick="unlockAndLoadOrders()">View Customer Orders</button>
+    <button class="action" onclick="openEmployeeManagement()">Employee Management</button>
     <button class="secondary" onclick="logout()">Logout</button>
   </div>
 </section>
 
-<!-- ADD / EDIT PAINTING -->
 <section id="addPainting" class="page-section">
   <div class="form-box">
     <h2 id="paintingFormTitle">Add New Painting</h2>
@@ -249,24 +169,52 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
   </div>
 </section>
 
-<!-- MANAGE PAINTINGS -->
 <section id="managePaintings" class="page-section">
   <h2 class="section-title">Manage Paintings</h2>
   <div id="managePaintingList"></div>
 </section>
 
-<!-- OWNER ORDERS -->
 <section id="ownerOrders" class="page-section">
   <h2 class="section-title">All Customer Orders</h2>
   <div id="allOrders"></div>
 </section>
 
-<!-- EMPLOYEE PANEL -->
 <section id="employeePanel" class="page-section">
   <h2 class="section-title">Employee Dashboard</h2>
   <p>You can view customer orders here.</p>
   <button class="action" onclick="loadEmployeeOrders()">Refresh Orders</button>
   <div id="employeeOrders"></div>
+</section>
+
+<!-- EMPLOYEE MANAGEMENT -->
+<section id="employeeManagement" class="page-section">
+  <h2 class="section-title">Employee Management</h2>
+
+  <div class="form-box">
+    <h3>Find Existing Employee</h3>
+    <label>Employee UID</label>
+    <input id="findEmployeeUid" placeholder="Enter employee UID">
+    <button class="action" onclick="findEmployee()">Search Employee</button>
+    <div id="employeeSearchResult" class="status">Enter an employee UID to search.</div>
+  </div>
+
+  <div class="form-box">
+    <h3>Add New Employee</h3>
+    <label>Employee UID</label>
+    <input id="newEmployeeUid" placeholder="Paste Firebase Authentication UID">
+    <label>Employee Name</label>
+    <input id="newEmployeeName" placeholder="Enter employee name">
+    <button class="success" onclick="addEmployee()">Add Employee</button>
+    <p class="small">The employee must already have an account in Firebase Authentication.</p>
+  </div>
+
+  <div class="list-card">
+    <h3>All Employees</h3>
+    <button class="action" onclick="loadEmployees()">Refresh Employee List</button>
+    <div id="employeeList"></div>
+  </div>
+
+  <button class="secondary" onclick="showSection('ownerPanel')">Back to Owner Panel</button>
 </section>
 
 </div>
@@ -296,6 +244,7 @@ import {
   getDocs,
   doc,
   getDoc,
+  setDoc,
   updateDoc,
   deleteDoc,
   serverTimestamp
@@ -316,7 +265,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 // OWNER SETTINGS
-const OWNER_UID = "5mlEFAckm0QgZckW3jbxFQm2YMF2";
+const OWNER_UID = "5mlEFAckm0QgZckW3jbxFQm2";
 const PIN = "9099";
 
 let currentUser = null;
@@ -324,21 +273,13 @@ let currentRole = "";
 let cart = [];
 let allProducts = [];
 
-// BASIC HELPERS
-function message(text){
-  alert(text);
-}
+// HELPERS
+function message(text){ alert(text); }
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, function(char){
-    return {
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[char];
-  });
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[char]));
 }
 
 window.showSection = function(id){
@@ -417,8 +358,7 @@ window.employeeLogin = async function(){
 
   try{
     const result = await signInWithEmailAndPassword(auth,email,password);
-    const employeeRef = doc(db,"employees",result.user.uid);
-    const employeeSnap = await getDoc(employeeRef);
+    const employeeSnap = await getDoc(doc(db,"employees",result.user.uid));
 
     if(!employeeSnap.exists() || employeeSnap.data().role !== "employee"){
       await signOut(auth);
@@ -501,10 +441,7 @@ window.logout = async function(){
 async function loadProducts(){
   try{
     const snapshot = await getDocs(collection(db,"products"));
-    allProducts = snapshot.docs.map(item=>({
-      id:item.id,
-      ...item.data()
-    }));
+    allProducts = snapshot.docs.map(item=>({id:item.id,...item.data()}));
     displayProducts();
   }catch(error){
     console.error(error);
@@ -530,9 +467,7 @@ window.displayProducts = function(){
 
   area.innerHTML = filtered.map(product=>`
     <div class="product-card">
-      <img src="${escapeHTML(product.image || "")}"
-           alt="${escapeHTML(product.name)}"
-           onerror="this.style.display='none'">
+      <img src="${escapeHTML(product.image || "")}" alt="${escapeHTML(product.name)}" onerror="this.style.display='none'">
       <h3>${escapeHTML(product.name)}</h3>
       <p>${escapeHTML(product.category || "Painting")}</p>
       <p>${escapeHTML(product.description || "")}</p>
@@ -542,7 +477,7 @@ window.displayProducts = function(){
   `).join("");
 };
 
-// ADD TO CART
+// CART
 window.addToCart = function(id){
   const product = allProducts.find(item=>item.id === id);
   if(!product) return;
@@ -637,15 +572,15 @@ window.placeOrder = async function(){
     userId:currentUser.uid,
     customerName:name,
     email:currentUser.email || "",
-    phone:phone,
-    address:address,
+    phone,
+    address,
     items:cart.map(item=>({
       productId:item.id,
       name:item.name,
       price:item.price,
       quantity:item.quantity
     })),
-    total:total,
+    total,
     status:"Pending",
     createdAt:serverTimestamp()
   };
@@ -662,17 +597,14 @@ window.placeOrder = async function(){
   }
 };
 
-// FORMAT DATE
+// DATE FORMAT
 function showDate(value){
   if(!value) return "Just now";
-  try{
-    return value.toDate().toLocaleString();
-  }catch(error){
-    return "Date unavailable";
-  }
+  try{return value.toDate().toLocaleString();}
+  catch(error){return "Date unavailable";}
 }
 
-// CUSTOMER ORDER HISTORY
+// CUSTOMER ORDERS
 window.loadMyOrders = async function(){
   const area = document.getElementById("customerOrders");
 
@@ -684,8 +616,7 @@ window.loadMyOrders = async function(){
 
   try{
     const snapshot = await getDocs(collection(db,"orders"));
-    const orders = snapshot.docs
-      .map(item=>({id:item.id,...item.data()}))
+    const orders = snapshot.docs.map(item=>({id:item.id,...item.data()}))
       .filter(order=>order.userId === currentUser.uid);
 
     if(!orders.length){
@@ -700,9 +631,7 @@ window.loadMyOrders = async function(){
         <p><b>Status:</b> ${escapeHTML(order.status || "Pending")}</p>
         <p><b>Date:</b> ${showDate(order.createdAt)}</p>
         <p><b>Items:</b></p>
-        ${(order.items || []).map(item=>`
-          <p>${escapeHTML(item.name)} × ${Number(item.quantity || 1)}</p>
-        `).join("")}
+        ${(order.items || []).map(item=>`<p>${escapeHTML(item.name)} × ${Number(item.quantity || 1)}</p>`).join("")}
       </div>
     `).join("");
   }catch(error){
@@ -722,7 +651,6 @@ window.unlockAndAddPainting = function(){
   document.getElementById("paintingCategory").value = "";
   document.getElementById("paintingImage").value = "";
   document.getElementById("paintingDescription").value = "";
-
   showSection("addPainting");
 };
 
@@ -742,24 +670,14 @@ window.savePainting = async function(){
     return;
   }
 
-  const painting = {
-    name,
-    price,
-    category,
-    image,
-    description,
-    updatedAt:serverTimestamp()
-  };
+  const painting = {name,price,category,image,description,updatedAt:serverTimestamp()};
 
   try{
     if(id){
       await updateDoc(doc(db,"products",id),painting);
       message("Painting updated successfully.");
     }else{
-      await addDoc(collection(db,"products"),{
-        ...painting,
-        createdAt:serverTimestamp()
-      });
+      await addDoc(collection(db,"products"),{...painting,createdAt:serverTimestamp()});
       message("Painting added successfully.");
     }
 
@@ -770,7 +688,7 @@ window.savePainting = async function(){
   }
 };
 
-// OWNER: MANAGE PAINTINGS
+// MANAGE PAINTINGS
 window.loadManagePaintings = async function(){
   if(!requireOwner()) return;
 
@@ -797,8 +715,7 @@ window.loadManagePaintings = async function(){
 
 // EDIT PAINTING
 window.editPainting = function(id){
-  if(!requireOwner()) return;
-  if(!askPIN()) return;
+  if(!requireOwner() || !askPIN()) return;
 
   const product = allProducts.find(item=>item.id === id);
   if(!product) return;
@@ -810,14 +727,12 @@ window.editPainting = function(id){
   document.getElementById("paintingCategory").value = product.category || "";
   document.getElementById("paintingImage").value = product.image || "";
   document.getElementById("paintingDescription").value = product.description || "";
-
   showSection("addPainting");
 };
 
 // DELETE PAINTING
 window.deletePainting = async function(id){
-  if(!requireOwner()) return;
-  if(!askPIN()) return;
+  if(!requireOwner() || !askPIN()) return;
   if(!confirm("Are you sure you want to delete this painting?")) return;
 
   try{
@@ -829,11 +744,9 @@ window.deletePainting = async function(id){
   }
 };
 
-// OWNER: ALL CUSTOMER ORDERS
+// OWNER: ALL ORDERS
 window.unlockAndLoadOrders = async function(){
-  if(!requireOwner()) return;
-  if(!askPIN()) return;
-
+  if(!requireOwner() || !askPIN()) return;
   showSection("ownerOrders");
   await loadAllOrders();
 };
@@ -846,10 +759,7 @@ async function loadAllOrders(){
 
   try{
     const snapshot = await getDocs(collection(db,"orders"));
-    const orders = snapshot.docs.map(item=>({
-      id:item.id,
-      ...item.data()
-    }));
+    const orders = snapshot.docs.map(item=>({id:item.id,...item.data()}));
 
     if(!orders.length){
       area.innerHTML = '<p class="empty">No customer orders found.</p>';
@@ -867,9 +777,7 @@ async function loadAllOrders(){
         <p><b>Status:</b> ${escapeHTML(order.status || "Pending")}</p>
         <p><b>Date:</b> ${showDate(order.createdAt)}</p>
         <p><b>Items:</b></p>
-        ${(order.items || []).map(item=>`
-          <p>${escapeHTML(item.name)} × ${Number(item.quantity || 1)}</p>
-        `).join("")}
+        ${(order.items || []).map(item=>`<p>${escapeHTML(item.name)} × ${Number(item.quantity || 1)}</p>`).join("")}
       </div>
     `).join("");
   }catch(error){
@@ -887,10 +795,7 @@ window.loadEmployeeOrders = async function(){
 
   try{
     const snapshot = await getDocs(collection(db,"orders"));
-    const orders = snapshot.docs.map(item=>({
-      id:item.id,
-      ...item.data()
-    }));
+    const orders = snapshot.docs.map(item=>({id:item.id,...item.data()}));
 
     if(!orders.length){
       area.innerHTML = '<p class="empty">No orders found.</p>';
@@ -907,13 +812,138 @@ window.loadEmployeeOrders = async function(){
         <p><b>Status:</b> ${escapeHTML(order.status || "Pending")}</p>
         <p><b>Date:</b> ${showDate(order.createdAt)}</p>
         <p><b>Items:</b></p>
-        ${(order.items || []).map(item=>`
-          <p>${escapeHTML(item.name)} × ${Number(item.quantity || 1)}</p>
-        `).join("")}
+        ${(order.items || []).map(item=>`<p>${escapeHTML(item.name)} × ${Number(item.quantity || 1)}</p>`).join("")}
       </div>
     `).join("");
   }catch(error){
     area.innerHTML = '<p class="empty">Could not load orders: '+escapeHTML(error.message)+'</p>';
+  }
+};
+
+// EMPLOYEE MANAGEMENT: OPEN PAGE
+window.openEmployeeManagement = async function(){
+  if(!requireOwner() || !askPIN()) return;
+  showSection("employeeManagement");
+  document.getElementById("employeeSearchResult").innerText = "Enter an employee UID to search.";
+  await loadEmployees();
+};
+
+// SEARCH EMPLOYEE BY UID
+window.findEmployee = async function(){
+  if(!requireOwner()) return;
+
+  const uid = document.getElementById("findEmployeeUid").value.trim();
+  const result = document.getElementById("employeeSearchResult");
+
+  if(!uid){
+    result.innerText = "Please enter an employee UID.";
+    return;
+  }
+
+  try{
+    const employeeSnap = await getDoc(doc(db,"employees",uid));
+
+    if(!employeeSnap.exists()){
+      result.innerText = "Employee not found in the employees list.";
+      return;
+    }
+
+    const employee = employeeSnap.data();
+    result.innerHTML =
+      "<b>Employee Name:</b> " + escapeHTML(employee.name || "Name not saved") +
+      "<br><b>UID:</b> " + escapeHTML(uid) +
+      "<br><b>Role:</b> " + escapeHTML(employee.role || "Not set");
+  }catch(error){
+    result.innerText = "Search failed: " + error.message;
+  }
+};
+
+// ADD EMPLOYEE
+window.addEmployee = async function(){
+  if(!requireOwner()) return;
+  if(!askPIN()) return;
+
+  const uid = document.getElementById("newEmployeeUid").value.trim();
+  const name = document.getElementById("newEmployeeName").value.trim();
+
+  if(!uid || !name){
+    message("Please enter both Employee UID and Name.");
+    return;
+  }
+
+  if(uid === OWNER_UID){
+    message("Owner UID cannot be added as an employee.");
+    return;
+  }
+
+  try{
+    const userRecord = await getDoc(doc(db,"employees",uid));
+
+    if(userRecord.exists()){
+      message("This employee UID is already registered.");
+      return;
+    }
+
+    await setDoc(doc(db,"employees",uid),{
+      uid:uid,
+      name:name,
+      role:"employee",
+      createdAt:serverTimestamp()
+    });
+
+    document.getElementById("newEmployeeUid").value = "";
+    document.getElementById("newEmployeeName").value = "";
+
+    message("Employee added successfully.");
+    await loadEmployees();
+  }catch(error){
+    message("Could not add employee: " + error.message);
+  }
+};
+
+// LOAD EMPLOYEE LIST
+window.loadEmployees = async function(){
+  if(!requireOwner()) return;
+
+  const area = document.getElementById("employeeList");
+  area.innerHTML = '<p class="empty">Loading employees...</p>';
+
+  try{
+    const snapshot = await getDocs(collection(db,"employees"));
+    const employees = snapshot.docs.map(item=>({
+      id:item.id,
+      ...item.data()
+    }));
+
+    if(!employees.length){
+      area.innerHTML = '<p class="empty">No employees registered yet.</p>';
+      return;
+    }
+
+    area.innerHTML = employees.map(employee=>`
+      <div class="list-card">
+        <h3>${escapeHTML(employee.name || "Name not saved")}</h3>
+        <p><b>UID:</b> ${escapeHTML(employee.uid || employee.id)}</p>
+        <p><b>Role:</b> ${escapeHTML(employee.role || "Not set")}</p>
+        <button class="danger" onclick="removeEmployee('${employee.id}')">Remove Employee</button>
+      </div>
+    `).join("");
+  }catch(error){
+    area.innerHTML = '<p class="empty">Could not load employees: '+escapeHTML(error.message)+'</p>';
+  }
+};
+
+// REMOVE EMPLOYEE
+window.removeEmployee = async function(uid){
+  if(!requireOwner() || !askPIN()) return;
+  if(!confirm("Are you sure you want to remove this employee?")) return;
+
+  try{
+    await deleteDoc(doc(db,"employees",uid));
+    message("Employee removed from the employee list.");
+    await loadEmployees();
+  }catch(error){
+    message("Could not remove employee: " + error.message);
   }
 };
 
