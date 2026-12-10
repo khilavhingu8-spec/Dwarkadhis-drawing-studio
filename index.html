@@ -56,6 +56,7 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
     <button onclick="showSection('customerLogin')">Customer Login</button>
     <button onclick="showSection('employeeLogin')">Employee</button>
     <button onclick="showSection('ownerLogin')">Owner</button>
+    <button onclick="openOwnerPanel()">Owner Panel</button>
     <button onclick="logout()">Logout</button>
   </nav>
 </header>
@@ -165,7 +166,7 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
     <label>Description</label>
     <textarea id="paintingDescription" placeholder="Painting details"></textarea>
     <button class="success" onclick="savePainting()">Save Painting</button>
-    <button class="secondary" onclick="showSection('ownerPanel')">Cancel</button>
+    <button class="secondary" onclick="cancelPaintingEdit()">Cancel</button>
   </div>
 </section>
 
@@ -186,7 +187,6 @@ hr{margin:15px 0;border:0;border-top:1px solid #ddd}
   <div id="employeeOrders"></div>
 </section>
 
-<!-- EMPLOYEE MANAGEMENT -->
 <section id="employeeManagement" class="page-section">
   <h2 class="section-title">Employee Management</h2>
 
@@ -250,7 +250,6 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-// FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyCHrJcYeBSOxfs4S2XLKpaSv9KOqzhmREg",
   authDomain: "dwarkadhis-drawing-studio.firebaseapp.com",
@@ -264,16 +263,34 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// OWNER SETTINGS
-const OWNER_UID = "5mlEFAckm0QgZckW3jbxFQm2";
-const PIN = "9099";
+// OWNER PIN: replace this placeholder with your own private 4-digit PIN.
+const PIN = "CHANGE_THIS_TO_YOUR_PRIVATE_4_DIGIT_PIN";
 
 let currentUser = null;
 let currentRole = "";
 let cart = [];
 let allProducts = [];
+let paintingActionAuthorized = false;
 
-// HELPERS
+function saveLoginRole(role, user = currentUser){
+  currentRole = role;
+  if(user){
+    sessionStorage.setItem("dwarkadhishRole", role);
+    sessionStorage.setItem("dwarkadhishUser", user.uid);
+  }
+}
+
+function clearLoginRole(){
+  currentRole = "";
+  sessionStorage.removeItem("dwarkadhishRole");
+  sessionStorage.removeItem("dwarkadhishUser");
+}
+
+async function isRegisteredEmployee(user){
+  const snap = await getDoc(doc(db,"employees",user.uid));
+  return snap.exists() && snap.data().role === "employee";
+}
+
 function message(text){ alert(text); }
 
 function escapeHTML(value){
@@ -303,7 +320,7 @@ function askPIN(){
 
 function requireOwner(){
   if(!currentUser || currentRole !== "owner"){
-    message("Only the owner can perform this action.");
+    message("Please login through Owner Login first.");
     return false;
   }
   return true;
@@ -329,7 +346,8 @@ window.customerRegister = async function(){
   }
 
   try{
-    await createUserWithEmailAndPassword(auth,email,password);
+    const result = await createUserWithEmailAndPassword(auth,email,password);
+    saveLoginRole("customer", result.user);
     message("Registration successful! You are logged in.");
     showSection("home");
   }catch(error){
@@ -343,7 +361,14 @@ window.customerLogin = async function(){
   const password = document.getElementById("customerPassword").value;
 
   try{
-    await signInWithEmailAndPassword(auth,email,password);
+    const result = await signInWithEmailAndPassword(auth,email,password);
+    if(await isRegisteredEmployee(result.user)){
+      await signOut(auth);
+      clearLoginRole();
+      message("This is an employee account. Please use Employee Login.");
+      return;
+    }
+    saveLoginRole("customer", result.user);
     message("Login successful.");
     showSection("home");
   }catch(error){
@@ -366,8 +391,7 @@ window.employeeLogin = async function(){
       return;
     }
 
-    currentUser = result.user;
-    currentRole = "employee";
+    saveLoginRole("employee", result.user);
     message("Employee login successful.");
     showSection("employeePanel");
     await loadEmployeeOrders();
@@ -376,7 +400,7 @@ window.employeeLogin = async function(){
   }
 };
 
-// OWNER LOGIN
+// OWNER LOGIN: any Firebase account that is not registered as an employee.
 window.ownerLogin = async function(){
   const email = document.getElementById("ownerEmail").value.trim();
   const password = document.getElementById("ownerPassword").value;
@@ -384,14 +408,14 @@ window.ownerLogin = async function(){
   try{
     const result = await signInWithEmailAndPassword(auth,email,password);
 
-    if(result.user.uid !== OWNER_UID){
+    if(await isRegisteredEmployee(result.user)){
       await signOut(auth);
-      message("This account is not the registered owner account.");
+      clearLoginRole();
+      message("Employee accounts can only view customer orders. Use Employee Login.");
       return;
     }
 
-    currentUser = result.user;
-    currentRole = "owner";
+    saveLoginRole("owner", result.user);
     message("Owner login successful.");
     showSection("ownerPanel");
   }catch(error){
@@ -402,25 +426,29 @@ window.ownerLogin = async function(){
 // AUTH STATE
 onAuthStateChanged(auth,async user=>{
   currentUser = user;
-  currentRole = "";
 
-  if(!user) return;
-
-  if(user.uid === OWNER_UID){
-    currentRole = "owner";
+  if(!user){
+    clearLoginRole();
     return;
   }
 
   try{
-    const employeeSnap = await getDoc(doc(db,"employees",user.uid));
-    if(employeeSnap.exists() && employeeSnap.data().role === "employee"){
-      currentRole = "employee";
+    if(await isRegisteredEmployee(user)){
+      saveLoginRole("employee", user);
+      return;
+    }
+
+    const savedUid = sessionStorage.getItem("dwarkadhishUser");
+    const savedRole = sessionStorage.getItem("dwarkadhishRole");
+
+    if(savedUid === user.uid && savedRole === "owner"){
+      saveLoginRole("owner", user);
     }else{
-      currentRole = "customer";
+      saveLoginRole("customer", user);
     }
   }catch(error){
     console.error("Role check:",error);
-    currentRole = "customer";
+    saveLoginRole("customer", user);
   }
 });
 
@@ -429,7 +457,8 @@ window.logout = async function(){
   try{
     await signOut(auth);
     currentUser = null;
-    currentRole = "";
+    clearLoginRole();
+    paintingActionAuthorized = false;
     message("Logged out successfully.");
     showSection("home");
   }catch(error){
@@ -639,10 +668,20 @@ window.loadMyOrders = async function(){
   }
 };
 
+// OPEN OWNER PANEL
+window.openOwnerPanel = function(){
+  if(!requireOwner()){
+    showSection("ownerLogin");
+    return;
+  }
+  showSection("ownerPanel");
+};
+
 // OWNER: ADD PAINTING
 window.unlockAndAddPainting = function(){
   if(!requireOwner()) return;
   if(!askPIN()) return;
+  paintingActionAuthorized = true;
 
   document.getElementById("paintingFormTitle").innerText = "Add New Painting";
   document.getElementById("paintingId").value = "";
@@ -654,9 +693,20 @@ window.unlockAndAddPainting = function(){
   showSection("addPainting");
 };
 
+// CANCEL PAINTING FORM
+window.cancelPaintingEdit = function(){
+  paintingActionAuthorized = false;
+  showSection("ownerPanel");
+};
+
 // SAVE PAINTING
 window.savePainting = async function(){
   if(!requireOwner()) return;
+  if(!paintingActionAuthorized){
+    message("Please unlock the painting action with your Owner PIN first.");
+    return;
+  }
+  paintingActionAuthorized = false;
 
   const id = document.getElementById("paintingId").value;
   const name = document.getElementById("paintingName").value.trim();
@@ -716,6 +766,7 @@ window.loadManagePaintings = async function(){
 // EDIT PAINTING
 window.editPainting = function(id){
   if(!requireOwner() || !askPIN()) return;
+  paintingActionAuthorized = true;
 
   const product = allProducts.find(item=>item.id === id);
   if(!product) return;
@@ -871,8 +922,8 @@ window.addEmployee = async function(){
     return;
   }
 
-  if(uid === OWNER_UID){
-    message("Owner UID cannot be added as an employee.");
+  if(uid === currentUser.uid){
+    message("You cannot add the currently logged-in account as an employee.");
     return;
   }
 
